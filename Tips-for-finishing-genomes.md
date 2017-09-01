@@ -22,7 +22,7 @@ Unicycler considers a component complete if it is circular: one segment and one 
 
 You could also view the assembly graph (`assembly.gfa`) in Bandage and check that each contig is circular:
 [[images/INF249_complete.png]]
-
+If that's what your graph looks like, then Unicycler completed the assembly on its own!
 
 But what if it's not complete? The Unicycler log might have something like this:
 ```
@@ -36,9 +36,9 @@ Component   Segments   Links   Length      N50         Longest segment   Status
         6          1       1       5,783       5,783             5,783     complete
         7         17      23       7,964       1,023             3,382   incomplete
 ```
-And the Bandage graph might look like this:
+and the Bandage graph might look like this:
 [[images/KSB1_9A_incomplete.png]]
-
+Yuck! Then it looks like we have manual completion to do...
 
 ## Manual completion
 There are many reasons why Unicycler might fail to complete a hybrid assembly, and so there is no single easy method for manual completion. You'll need to rely on detective work and bioinformatics-know-how. Some general methods which may help are:
