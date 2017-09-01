@@ -1,6 +1,6 @@
 * [[Tips for finishing genomes]]
   * [[Read extraction]]
-  * Example cases:
+  * Examples:
     * [[Tangled small plasmids]]
     * [[Insufficient long read depth]]
     * [[Illumina-Nanopore read set disagreement]]
