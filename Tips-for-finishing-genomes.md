@@ -43,7 +43,7 @@ And the Bandage graph might look like this:
 ## Manual completion
 There are many reasons why Unicycler might fail to complete a hybrid assembly, and so there is no single easy method for manual completion. You'll need to rely on detective work and bioinformatics-know-how. Some general methods which may help are:
 * Using Bandage to visualise the assembly graphs from various stages of the Unicycler pipeline.
-* Gathering long reads for incomplete regions of the assembly and BLASTing them to the graphs.
+* Gathering long reads for incomplete regions of the assembly and BLASTing them to the graphs (see [[Read extraction]]).
 * Aligning short and/or long reads to the assembly and examining the alignments in [IGV](http://software.broadinstitute.org/software/igv/) or [Artemis](http://www.sanger.ac.uk/science/tools/artemis).
 * Using other assemblers (e.g. [Canu](https://github.com/marbl/canu)) on the reads and comparing the results to Unicycler's assembly.
 
