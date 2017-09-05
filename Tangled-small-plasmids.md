@@ -49,5 +49,7 @@ This read is interesting. It spans the repeat in a way that supports the top-lef
 Now that we're confident that the three plasmids should indeed be separate, we need to pull them apart, including the repeat sequence in each. For this I use Bandage's [graph editing functions](https://github.com/rrwick/Bandage/wiki/Editing-graphs). By duplicating repeat contigs, deleting edges and merging contigs, we can produce three circular contigs:
 [[images/small_plasmids_07.png]]
 
+Here's the entire assembly (don't forget to bring the 'Node length per Megabase' setting back to its default):
+[[images/small_plasmids_08.png]]
 We then save the assembly to gfa/fasta and we're done!
 
