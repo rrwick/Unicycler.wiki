@@ -51,4 +51,4 @@ To get you going, here are some real-world examples of assemblies which failed t
 * [[Tangled small plasmids]]
 * [[Insufficient long read depth]]
 * [[Illumina-Nanopore read set disagreement]]
-* [[Miscalculated multiplicity]]
+* [[Multiplicity mistake]]
