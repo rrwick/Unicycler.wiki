@@ -38,7 +38,7 @@ Others look like this, completely contained in the repeat:
 Will we have more luck in the plasmid? Increasing Bandage's 'Node length per Megabase' setting shows that there are two unresolved spots:
 [[images/insufficient_long_read_depth_05.png]]
 
-We'll focus on the left one first a big loop where a 4.5 kbp sequence seems to be repeated many times:
+The left one is a big loop where a 4.5 kbp sequence seems to be repeated many times:
 [[images/insufficient_long_read_depth_06.png]]
 
 The Illumina read depth suggests about 6 or 7 copies of the repeat. So to span it completely would take a long read of more than 30 kbp - not impossible, but maybe too much to hope for considering our low long-read depth. And indeed, when we align relevant long read we fail to find any which span the entire thing:
