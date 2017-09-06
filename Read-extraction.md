@@ -36,3 +36,13 @@ Explanation:
   * `$(...)` is the output of the minimap/sort/awk/paste command which produces the grep queries.
   * `sed 's|^@|>|` replaces `@` with `>` so the result is fasta format.
 * `reads.fasta` is made by this command and will contain the relevant long reads.
+
+
+## Mac version
+
+I struggled to make that command work on my Mac (some of the command line tools are frustratingly different). Here's an alternative that works on my Mac:
+```
+gunzip -c long_reads.fastq.gz | grep -A 1 --no-group-separator -E $(minimap2 -x map10k -c -t 8 sequence.fasta long_reads.fastq.gz | awk '{if ($2 >= 2000 && $11 >= 1000 && $10/$11 >= 0.85) print $1;}' | sort | uniq | tr '\n' '|' | sed 's/.$//') | sed 's|^@|>|' > reads.fasta
+```
+
+Note that you might need to `brew install grep` to get the GNU version of grep instead of the BSD one Macs come with.
