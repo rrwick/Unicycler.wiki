@@ -1,13 +1,13 @@
-This hybrid assembly resulted in a nice looking chromosome and three little plasmids, but then there's a linear contig and odd loop. This one is a doozy - you've been warned! 😬
+This hybrid assembly resulted in a nice looking chromosome and three little plasmids, but there's also a linear contig and odd loop. This one is a doozy - you've been warned! 😬
 [[images/multiplicity_mistake_01.png]]
 
 
 ### Illumina graph
 
-There's two parts of the final assembly I want to understand:
+There are two parts of the final assembly I want to understand:
 
 * The linear contig: Why is it linear? Is it actually a linear plasmid or is an incompletely-assembled sequence?
-* The eight-contig-loop: Is it a separate circular sequence or does it belong somewhere else? With the linear contig perhaps?
+* The eight-contig-loop: Is it a one or more separate circular sequences - plasmids maybe? Or does it belong somewhere else - perhaps with the linear contig?
 
 I wanted to see what these sequences were doing in the Illumina graph (`001_best_spades_graph.gfa`), so I BLASTed them in Bandage:
 [[images/multiplicity_mistake_02.png]]
@@ -20,14 +20,12 @@ The blue contigs align to the final assembly's linear contig and the green conti
 
 ### Visualise multiplicity
 
-Unicycler tries to figure out the multiplicity of each contig in the Illumina graph (see more [here](https://github.com/rrwick/Unicycler#multiplicity)). This is because it uses the single-copy contigs as the anchors for scaffolding. So the important distinction is single-copy vs repeat.
+Unicycler tries to figure out the multiplicity of each contig in the Illumina graph (see more [here](https://github.com/rrwick/Unicycler#multiplicity)). It uses the single-copy (multiplicity = 1) contigs as the anchors for scaffolding, so the most important distinction is single-copy vs repeat.
 
-You can view Unicycler's multiplicity calls in Bandage by switching to the custom colours:
+You can view Unicycler's multiplicity calls in Bandage by switching to the custom colours. Green = single-copy, yellow = 2x, orange = 3x and red = 4x or more. Now we can examine this to see if it makes sense. Did Unicycler make a mistake?
 [[images/multiplicity_mistake_04.png]]
 
-Green = single-copy, yellow = 2x, orange = 3x and red = 4x or more. Now we can examine this to see if it makes sense. Did Unicycler make a mistake?
-
-:eagle: The eagle-eyed among you may notice that the larger contigs in this part of the graph seem to fall into three groups of depth: 1.4x, 1.9x and 3.2x (roughly speaking, there's a lot of variation around those numbers). And it's no coincidence that 1.4 + 1.9 ≈ 3.2. It seem like we have two very similar sequences, one at about 1.4x depth and one at about 1.9x depth. The fact that these depths are a bit more than 1x (the chromosomal depth) strongly hints that we are looking at plasmids. Where the two plasmids are the same, the sequences collapse together in the assembly to make 3.2x depth contigs (which are 2x repeats):
+:eagle: The eagle-eyed among you may notice that the larger contigs in this part of the graph seem to fall into three groups of depth: 1.4x, 1.9x and 3.2x (roughly speaking, there's variation around those numbers). And it's no coincidence that 1.4 + 1.9 ≈ 3.2. It seem like we have two very similar sequences, one at about 1.4x depth and one at about 1.9x depth. The fact that these depths are a bit more than 1x (the chromosomal depth) strongly hints that we are looking at plasmids. Where the two plasmids are the same, the sequences collapse together in the assembly to make 3.2x depth contigs (which are 2x repeats):
 [[images/multiplicity_mistake_05.png]]
 
 Some of these common sequences are very long:
@@ -62,12 +60,15 @@ The small bit in the bottom-left is relatively easy - it is two tangled small pl
 The big part is our previously-described two plasmids of 1.4x and 1.9x depth. Their shared region totals over 60 kbp, so resolving that with long reads may not be possible. But it's not too much of a stretch to separate them using depth:
 [[images/multiplicity_mistake_10.png]]
 
-The final issue is that the shared sequence between the two big plasmids has an inverted repeat (a repeat in the repeat!) of about 1 kbp (an insertion sequence). There are two possible orientations for a sequence between two inverted repeats:
+The final issue is that the shared sequence between the two big plasmids has an inverted repeat (a repeat in the repeat!) of about 1 kbp (an insertion sequence):
+[[images/multiplicity_mistake_11.png]]
+
+There are two possible orientations for a sequence between two inverted repeats:
 ```
 option 1: start -> repeat -> middle -> taeper -> end
 option 2: start -> repeat -> elddim -> taeper -> end
 ```
 Unicycler didn't scaffold it out because it's in the middle of a huge repeat, so we'll have to do it ourselves by aligning long reads in Bandage. After all of this manual work, we can _finally_ get to a nice completed assembly:
-[[images/multiplicity_mistake_11.png]]
+[[images/multiplicity_mistake_12.png]]
 
 The lesson to be learned from this nightmare is that Unicycler doesn't cope well with _very long_ repeats. It can confuse them for single-copy contigs and that causes problems when scaffolding.
