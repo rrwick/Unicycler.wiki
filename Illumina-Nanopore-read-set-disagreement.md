@@ -1,31 +1,19 @@
-This example is for a sample where Unicycler produced this peculiar assembly graph:
+Unicycler produced this peculiar assembly graph for this sample:
 [[images/read_set_disagreement_01.png]]
 
-The chromosome looks okay, and so do most plasmids. A couple of small plasmids are tangled up, but those can be resolved manually (see [[Tangled small plasmids]]). But what the heck is going on with that thing on the right?! It looks circular... could it be a plasmid?
+The chromosome looks okay, and so do most plasmids. A couple of small plasmids are tangled up, but those can be resolved manually (see [[Tangled small plasmids]]). But what the heck is going on with that thing on the right?! It looks circular... could it be a plasmid too?
 
 
-### Long reads
+## Long reads
 
-As in the other examples, I like to view long read alignments in Bandage to see if that sheds any light.
-
-Some reads have some homology to the weird part of graph, but clearly originate from elsewhere in the genome:
+As in the other examples, I like to view long read alignments in Bandage to see if that sheds any light. Some reads align to a bit of the weird part of graph, but clearly originate from elsewhere in the genome:
 [[images/read_set_disagreement_02.png]]
 [[images/read_set_disagreement_03.png]]
 
-There are _no_ reads which truly 'belong' to this odd piece of the graph.
+There are _no_ reads which truly seem to 'belong' to this odd piece of the graph.
 
 
-### Illumina graph
-
-It is sometimes useful to view the Illumina-only assembly graph to see if Unicycler made a mistake when scaffolding. Is this strange part of the graph separate there or tangled in with the rest of the assembly?
-
-BLASTing for it reveals that it's very much tangled in to a region of the graph with many plasmids:
-[[images/read_set_disagreement_04.png]]
-
-What a mess!
-
-
-### Conclusions
+## Conclusions
 
 What can we draw from this? The page title may have given the answer away, but the best interpretation is that the strange part of the graph is sequence which _is_ in the Illumina reads but _not_ in the long reads. The genome has changed between Illumina and long read sequencing!
 
