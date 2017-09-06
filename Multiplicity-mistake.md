@@ -61,7 +61,7 @@ The big part is our previously-described two plasmids of 1.4x and 1.9x depth. Th
 [[images/multiplicity_mistake_10.png]]
 
 The final issue is that the shared sequence between the two big plasmids has an inverted repeat (a repeat in the repeat!) of about 1 kbp (an insertion sequence):
-[[images/multiplicity_mistake_11.png]]
+[[images/multiplicity_mistake_11_repeat.png]]
 
 There are two possible orientations for a sequence between two inverted repeats:
 ```
