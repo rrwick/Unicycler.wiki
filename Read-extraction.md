@@ -46,3 +46,20 @@ gunzip -c long_reads.fastq.gz | grep -A 1 --no-group-separator -E $(minimap2 -x 
 ```
 
 Note that you might need to `brew install grep` to get the GNU version of grep instead of the BSD one Macs come with.
+
+
+## Sorting by position
+
+Sometimes, after extracting the reads, I like to sort them by their order on the reference/query sequence. This command does that:
+```
+minimap2 -a -x map10k -t 4 assembly.fasta reads.fasta | samtools view -F 258 -F 2048 | sort -u -k1,1 | sort -k3,3 -k4,4n | awk '{print ">"$1"\n"$10}' > reads_sorted.fasta
+```
+
+This command also flips reverse-strand reads to the forward strand, making reads on the same strand. This can make the reads a bit easier to work with, especially if you're going to be viewing their alignments in Bandage.
+
+Explanation:
+* `minimap2 -a -x map10k -t 4 assembly.fasta reads.fasta` aligns the reads to the sequence of interest, this time outputting in SAM format.
+* `samtools view -F 258 -F 2048` gets rid of non-primary alignments
+* `sort -u -k1,1` makes sure we have just one line per read
+* `sort -k3,3 -k4,4n` sorts the SAM by reference and position
+* `awk '{print ">"$1"\n"$10}'` converts the SAM to FASTA
