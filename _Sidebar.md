@@ -1,4 +1,5 @@
 * [[Home]]
+* [[FAQs]]
 * [[Tips for finishing genomes]]
   * [[Read extraction]]
   * Examples:
