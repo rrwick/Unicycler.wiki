@@ -6,3 +6,13 @@ Unicycler has never been especially fast, but there are a couple reasons it migh
 ## How can I compile Racon on a Mac?
 
 I had issues with using Clang (the compiler that comes with Xcode) and instead had to use GCC. See [this issue thread](https://github.com/rrwick/Unicycler/issues/69#issuecomment-347044040) for how I got around the problem.
+
+
+## Why is Unicycler crashing in a virtual machine?
+
+SPAdes seems to have some file system problems with its temporary directory in virtual machines. See issues [69](https://github.com/rrwick/Unicycler/issues/69) and [82](https://github.com/rrwick/Unicycler/issues/82) for more information.
+
+Try using the Unicycler `--spades_tmp_dir` option and give it a location that's local in your virtual machine. For example:
+```
+unicycler -1 reads_1.fastq.gz -2 reads_2.fastq.gz -o outdir --spades_tmp_dir /tmp
+```
