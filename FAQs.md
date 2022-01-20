@@ -12,7 +12,7 @@ I had issues with using Clang (the compiler that comes with Xcode) and instead h
 
 SPAdes seems to have some file system problems with its temporary directory in virtual machines. See issues [69](https://github.com/rrwick/Unicycler/issues/69) and [82](https://github.com/rrwick/Unicycler/issues/82) for more information.
 
-Try using the Unicycler `--spades_tmp_dir` option and give it a location that's local in your virtual machine. For example:
+Try using Unicycler's `--spades_options` to specify a location that's local in your virtual machine. For example:
 ```
-unicycler -1 reads_1.fastq.gz -2 reads_2.fastq.gz -o outdir --spades_tmp_dir /tmp
+unicycler -1 reads_1.fastq.gz -2 reads_2.fastq.gz -o outdir --spades_options "--tmp-dir /tmp"
 ```
